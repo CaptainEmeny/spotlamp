@@ -239,6 +239,19 @@ footer {
     box-sizing: border-box;
 }
 
+.box .big-input{
+    box-sizing: border-box; 
+    height: 5rem; 
+    font-family: "Roboto", sans-serif;
+    width: 100%;
+    padding: 10px;
+    color: var(--white);
+    background-color: var(--transparent);
+    border-radius: var(--border-radius-lg);
+    resize: none; 
+
+}
+
 .text-xs {
     font-size: 10px;
 }

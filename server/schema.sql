@@ -2,8 +2,10 @@
 
 CREATE TABLE Stylists (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
-  name         TEXT    NOT NULL,
+  salon-name   TEXT    NOT NULL,
   location     TEXT    NOT NULL,
+  email        VARCHAR(150) NOT NULL, 
+  password     TEXT    NOT NULL, 
   specialties  TEXT    NOT NULL CHECK (specialties IN ('Braids', 'Curly Hair', 'Color', 'Extensions', 'Barber', 'Locs', 'Natural Hair', 'Bridal', 'Extensions', 'Haircuts')),
-  bio          TEXT    NOT NULL
+  bio          VARCHAR(250)  
 );

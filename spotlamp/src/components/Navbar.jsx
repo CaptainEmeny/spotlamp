@@ -125,6 +125,11 @@ export default function Navbar() {
                   Register
                 </NavLink>
               </button>
+              <button className="btn btn-white rounded-xl border">
+                <NavLink to="/stylist-register" className="text-black">
+                  Stylist Registration
+                </NavLink>
+              </button>
             </nav>
           </div>
         </header>
