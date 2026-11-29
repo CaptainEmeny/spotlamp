@@ -23,7 +23,7 @@ For Milestone 2, the original interface is being rebuilt with React and connecte
 ## Project Structure
 
 ```text
-spotlight/
+spotlamp/
 ├── project-info/
 ├── server/
 │   ├── src/
@@ -69,9 +69,19 @@ Vite will display the local address for the frontend in the terminal.
 
 ## Spotlight API
 
-The backend is built with Express and is located in `server`.
+The backend is built with Express and is located in `server`, with `prisma` and `SQLite`.
 
-For Milestone 2, stylist data is stored in memory instead of using a database. Database persistence and authentication can be added in a later milestone.
+Create `server/.env` with 
+`DATABASE_URL="file:./dev.db"`
+
+Then in a server terminal run
+```bash
+cd server
+npm install
+npx prisma generate
+npx prisma db push
+```
+Optionally: run `npm run db:reset`, if you want to reset the database with 5 sample stylists. Use carefully, it will delete existing data.  
 
 ### Run the Backend
 
@@ -108,6 +118,8 @@ A stylist contains information such as:
   "id": 1,
   "name": "Berry Hands",
   "location": "Sharon, MA",
+  "email": "email@mail.com", 
+  "password": "password123", 
   "specialties": ["Braids"],
   "bio": "Protective styling and braiding services."
 }
