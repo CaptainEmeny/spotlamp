@@ -1,122 +1,184 @@
-//Importing the stylist data that our API will work with
-import stylists from "../data/stylists.js";
+import {
+    createStylist as saveStylist,
+    deleteStylist as removeStylist,
+    getStylist as findStylist,
+    listStylists,
+    updateStylist as saveStylistChanges,
+} from "../services/stylistAccess.js";
 
-//Returns every stylist in the lists.
-export function getAllStylists(req, res) {
-    res.status(200).json({
-        data: stylists
+function sendServerError(res, error) {
+    console.error("Stylist request failed:", error);
+    return res.status(500).json({
+        error: {
+            code: "SERVER_ERROR",
+            message: "The stylist request could not be completed.",
+        },
     });
 }
 
-//Finds and returns one stylist using the ID from the URL
-export function getStylistById(req, res) {
+function parseId(req, res) {
     const id = Number(req.params.id);
-    const stylist = stylists.find((stylist) => stylist.id === id);
-
-    //If the ID does not match the ID from the URL will return Stylist not Found
-    if (!stylist) {
-        return res.status(404).json({
+    if (!Number.isInteger(id) || id < 1) {
+        res.status(400).json({
             error: {
-                code: "NOT_FOUND",
-                message: "Stylist not found."
-            }
+                code: "INVALID_REQUEST",
+                message: "Stylist ID must be a positive number.",
+            },
         });
+        return null;
     }
-
-    //Creates a new stylist using the JSON sent in the request body
-    res.status(200).json({
-        data: stylist
-    });
+    return id;
 }
 
-export function createStylist(req, res) {
-    const { name, location, specialties, bio } = req.body;
+function normalizeSpecialties(value) {
+    if (typeof value === "string") return value.trim();
+    if (Array.isArray(value) && value.every((item) => typeof item === "string")) {
+        return value.map((item) => item.trim()).filter(Boolean).join(", ");
+    }
+    return "";
+}
 
+export async function getAllStylists(req, res) {
+    try {
+        const stylists = await listStylists();
+        return res.status(200).json({ data: stylists });
+    } catch (error) {
+        return sendServerError(res, error);
+    }
+}
 
-    //Name, location, and specialty is required to making the stylist
-    if (!name || !location || !Array.isArray(specialties)) {
+export async function getStylistById(req, res) {
+    const id = parseId(req, res);
+    if (id === null) return;
+
+    try {
+        const stylist = await findStylist(id);
+        if (!stylist) {
+            return res.status(404).json({
+                error: {
+                    code: "NOT_FOUND",
+                    message: "Stylist not found.",
+                },
+            });
+        }
+        return res.status(200).json({ data: stylist });
+    } catch (error) {
+        return sendServerError(res, error);
+    }
+}
+
+export async function createStylist(req, res) {
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const location = typeof body.location === "string" ? body.location.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const password = typeof body.password === "string" ? body.password : "";
+    const specialties = normalizeSpecialties(body.specialties);
+    const bio = typeof body.bio === "string" ? body.bio.trim() : "";
+
+    if (!name || !location || !email || !password || !specialties) {
         return res.status(400).json({
             error: {
                 code: "INVALID_REQUEST",
-                message: "Name, location, and specialties are required."
-            }
-        });
-    }
-    //Creates a new ID by finding the largest current ID and adding 1
-    const newStylist = {
-        id: stylists.length > 0
-            ? Math.max(...stylists.map((stylist) => stylist.id)) + 1
-            : 1,
-        name,
-        location,
-        specialties,
-        bio: bio || ""
-    };
-    //Adds the new stylist to our temporary data
-    stylists.push(newStylist);
-
-    res.status(201).json({
-        data: newStylist
-    });
-}
-
-//Updates an existing stylist using the fields sent in the request
-export function updateStylist(req, res) {
-    const id = Number(req.params.id);
-    const stylist = stylists.find((stylist) => stylist.id === id);
-
-    //Return 404 if the stylist doesn't exist
-    if (!stylist) {
-        return res.status(404).json({
-            error: {
-                code: "NOT_FOUND",
-                message: "Stylist not found."
-            }
+                message: "Name, location, email, password, and specialties are required.",
+            },
         });
     }
 
-    const { name, location, specialties, bio } = req.body;
-
-    //Specialties must be in an array if it is being updated
-   if (specialties !== undefined && !Array.isArray(specialties)) {
+    if (password.length < 8) {
         return res.status(400).json({
             error: {
                 code: "INVALID_REQUEST",
-                message: "Specialties must be an array."
-            }
+                message: "Password must be at least 8 characters long.",
+            },
         });
     }
 
-   //Only updates fields that were actually sent
-    if (name !== undefined) stylist.name = name;
-    if (location !== undefined) stylist.location = location;
-    if (specialties !== undefined) stylist.specialties = specialties;
-    if (bio !== undefined) stylist.bio = bio;
-
-    res.status(200).json({
-        data: stylist
-    });
+    try {
+        const stylist = await saveStylist({
+            name,
+            location,
+            email,
+            password,
+            specialties,
+            bio,
+        });
+        return res.status(201).json({ data: stylist });
+    } catch (error) {
+        if (error?.code === "P2002") {
+            return res.status(409).json({
+                error: {
+                    code: "EMAIL_ALREADY_REGISTERED",
+                    message: "A stylist with this email already exists.",
+                },
+            });
+        }
+        return sendServerError(res, error);
+    }
 }
 
-//Deletes stylist using the ID from the URL
-export function deleteStylist(req, res) {
-    const id = Number(req.params.id);
-    const stylistIndex = stylists.findIndex((stylist) => stylist.id === id);
+export async function updateStylist(req, res) {
+    const id = parseId(req, res);
+    if (id === null) return;
 
-    //Return 404 if the stylist doesn't exist
-    if (stylistIndex === -1) {
-        return res.status(404).json({
-            error: {
-                code: "NOT_FOUND",
-                message: "Stylist not found."
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const data = {};
+    for (const field of ["name", "location", "bio"]) {
+        if (body[field] !== undefined) {
+            if (typeof body[field] !== "string") {
+                return res.status(400).json({
+                    error: {
+                        code: "INVALID_REQUEST",
+                        message: `${field} must be a string.`,
+                    },
+                });
             }
-        });
+            data[field] = body[field].trim();
+        }
+    }
+    if (body.specialties !== undefined) {
+        data.specialties = normalizeSpecialties(body.specialties);
+        if (!data.specialties) {
+            return res.status(400).json({
+                error: {
+                    code: "INVALID_REQUEST",
+                    message: "Specialties must be a non-empty string or list of strings.",
+                },
+            });
+        }
     }
 
-    //Removes 1 stylist from the array
-    stylists.splice(stylistIndex, 1);
+    try {
+        const stylist = await saveStylistChanges(id, data);
+        return res.status(200).json({ data: stylist });
+    } catch (error) {
+        if (error?.code === "P2025") {
+            return res.status(404).json({
+                error: {
+                    code: "NOT_FOUND",
+                    message: "Stylist not found.",
+                },
+            });
+        }
+        return sendServerError(res, error);
+    }
+}
 
-    //Successful deletion.
-    // 204 means the delete work and no response body needed
-    res.status(204).send();
+export async function deleteStylist(req, res) {
+    const id = parseId(req, res);
+    if (id === null) return;
+
+    try {
+        if (!(await removeStylist(id))) {
+            return res.status(404).json({
+                error: {
+                    code: "NOT_FOUND",
+                    message: "Stylist not found.",
+                },
+            });
+        }
+        return res.status(204).send();
+    } catch (error) {
+        return sendServerError(res, error);
+    }
 }

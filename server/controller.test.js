@@ -1,15 +1,94 @@
-import { expect, test, vi } from 'vitest'
-import stylists from './src/data/stylists.js'
-import { getAllStylists } from './src/controllers/stylistController.js'
+import { beforeEach, expect, test, vi } from "vitest";
+import {
+  createStylist,
+  getAllStylists,
+} from "./src/controllers/stylistController.js";
+import {
+  createStylist as saveStylist,
+  listStylists,
+} from "./src/services/stylistAccess.js";
 
-test('Returns every stylist in the lists', () => {
+vi.mock("./src/services/stylistAccess.js", () => ({
+  createStylist: vi.fn(),
+  deleteStylist: vi.fn(),
+  getStylist: vi.fn(),
+  listStylists: vi.fn(),
+  updateStylist: vi.fn(),
+}));
+
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+
+test("returns stylists from the database service", async () => {
+  const stylists = [{ id: 1, name: "Sample Salon" }];
+  listStylists.mockResolvedValue(stylists);
   const res = {
     status: vi.fn().mockReturnThis(),
     json: vi.fn().mockReturnThis(),
-  }
+  };
 
-  getAllStylists({}, res)
+  await getAllStylists({}, res);
 
-  expect(res.status).toHaveBeenCalledWith(200)
-  expect(res.json).toHaveBeenCalledWith({ data: stylists })
-})
+  expect(res.status).toHaveBeenCalledWith(200);
+  expect(res.json).toHaveBeenCalledWith({ data: stylists });
+});
+
+test("creates a stylist through the database service", async () => {
+  const stylist = {
+    id: 6,
+    name: "Sample Salon",
+    location: "Boston, MA",
+    email: "sample@example.com",
+    specialties: "Braids, Locs",
+    bio: "A sample profile.",
+  };
+  saveStylist.mockResolvedValue(stylist);
+  const res = {
+    status: vi.fn().mockReturnThis(),
+    json: vi.fn().mockReturnThis(),
+  };
+
+  await createStylist({
+    body: {
+      name: " Sample Salon ",
+      location: " Boston, MA ",
+      email: " SAMPLE@example.com ",
+      password: "example-password",
+      specialties: ["Braids", "Locs"],
+      bio: " A sample profile. ",
+    },
+  }, res);
+
+  expect(saveStylist).toHaveBeenCalledWith({
+    name: "Sample Salon",
+    location: "Boston, MA",
+    email: "sample@example.com",
+    password: "example-password",
+    specialties: "Braids, Locs",
+    bio: "A sample profile.",
+  });
+  expect(res.status).toHaveBeenCalledWith(201);
+  expect(res.json).toHaveBeenCalledWith({ data: stylist });
+  expect(res.json.mock.calls[0][0].data).not.toHaveProperty("passwordHash");
+});
+
+test("rejects a short password without writing to the database", async () => {
+  const res = {
+    status: vi.fn().mockReturnThis(),
+    json: vi.fn().mockReturnThis(),
+  };
+
+  await createStylist({
+    body: {
+      name: "Sample Salon",
+      location: "Boston, MA",
+      email: "sample@example.com",
+      password: "short",
+      specialties: "Braids",
+    },
+  }, res);
+
+  expect(res.status).toHaveBeenCalledWith(400);
+  expect(saveStylist).not.toHaveBeenCalled();
+});

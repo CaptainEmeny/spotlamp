@@ -8,9 +8,11 @@ datasource db {
 }
 
 model Stylists {
-  id          Int    @id @default(autoincrement())
-  name        String
-  location    String
-  specialties String
-  bio         String
+  id           Int    @id @default(autoincrement())
+  name         String
+  location     String
+  email        String   @unique
+  passwordHash String
+  specialties  String
+  bio          String
 }

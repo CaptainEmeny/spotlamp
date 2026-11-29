@@ -2,10 +2,13 @@
 
 CREATE TABLE Stylists (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
-  salon-name   TEXT    NOT NULL,
+  name         TEXT    NOT NULL,
   location     TEXT    NOT NULL,
-  email        VARCHAR(150) NOT NULL, 
-  password     TEXT    NOT NULL, 
-  specialties  TEXT    NOT NULL CHECK (specialties IN ('Braids', 'Curly Hair', 'Color', 'Extensions', 'Barber', 'Locs', 'Natural Hair', 'Bridal', 'Extensions', 'Haircuts')),
-  bio          VARCHAR(250)  
+  email        VARCHAR(150) NOT NULL UNIQUE,
+  passwordHash TEXT    NOT NULL,
+  specialties  TEXT    NOT NULL,
+  bio          TEXT    NOT NULL
 );
+
+ALTER TABLE Stylists ADD COLUMN email VARCHAR(150) NOT NULL UNIQUE; 
+ALTER TABLE Stylists ADD COLUMN passwordHash TEXT NOT NULL; 

@@ -1,44 +1,78 @@
 import "dotenv/config";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import { PrismaClient } from "../generated/prisma/client.ts"; // Or "@prisma/client" depending on your schema's output path
+import { PrismaClient } from "../generated/prisma/client.ts";
 import stylists from "../data/stylists.js";
+import { hashPassword } from "./password.js";
 
-
-//Prisma instance with our prismaURL
 const adapter = new PrismaBetterSqlite3({
   url: process.env.DATABASE_URL,
 });
 
-//Psisma instance that will connect to our specific database
 const prisma = new PrismaClient({ adapter });
+const publicStylistFields = {
+  id: true,
+  name: true,
+  location: true,
+  email: true,
+  specialties: true,
+  bio: true,
+};
 
-
-
-//Resets the list to the 5 base stylists
 export async function reset() {
-    await prisma.stylists.deleteMany();
-    await prisma.stylists.createMany({data: stylists});
+  await prisma.stylists.deleteMany();
+  const seedData = await Promise.all(
+    stylists.map(async ({ password, ...stylist }) => ({
+      ...stylist,
+      passwordHash: await hashPassword(password),
+    })),
+  );
+  await prisma.stylists.createMany({ data: seedData });
 }
 
-//Lists all of the stylists
 export async function listStylists() {
-    return prisma.stylists.findMany({orderBy: {id: "asc"}});
+  return prisma.stylists.findMany({
+    orderBy: { id: "asc" },
+    select: publicStylistFields,
+  });
 }
 
-//Gets the stylist with the specific id.
-export async function getStylist(id){
-    if (id === null) return null;
-    return prisma.stylists.findUnique({where: {id}});
+export async function getStylist(id) {
+  if (id === null) return null;
+  return prisma.stylists.findUnique({
+    where: { id },
+    select: publicStylistFields,
+  });
 }
 
-//Creates a new stylist within the database
-export async function createStylist(name, location, specialties, bio){
-    return prisma.stylists.create({data: {name, location, specialties, bio}});
+export async function createStylist({
+  name,
+  location,
+  email,
+  password,
+  specialties,
+  bio,
+}) {
+  const passwordHash = await hashPassword(password);
+  return prisma.stylists.create({
+    data: { name, location, email, passwordHash, specialties, bio },
+    select: publicStylistFields,
+  });
 }
 
-//Deletes an existing profile from the database
-export async function deleteStylist(id){
-    if (!(await getStylist(id))) return false; //If stylist doesn't exist
-    await prisma.stylists.delete({where: { id }});
-    return true;
+export async function updateStylist(id, data) {
+  return prisma.stylists.update({
+    where: { id },
+    data,
+    select: publicStylistFields,
+  });
+}
+
+export async function deleteStylist(id) {
+  if (!(await getStylist(id))) return false;
+  await prisma.stylists.delete({ where: { id } });
+  return true;
+}
+
+export async function disconnect() {
+  await prisma.$disconnect();
 }
