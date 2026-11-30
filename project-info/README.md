@@ -79,7 +79,6 @@ Then in a server terminal run
 cd server
 npm install
 npx prisma generate
-npx prisma db push
 ```
 Optionally: run `npm run db:reset`, if you want to reset the database with 5 sample stylists. Use carefully, it will delete existing data.  
 
@@ -120,7 +119,7 @@ A stylist contains information such as:
   "location": "Sharon, MA",
   "email": "email@mail.com", 
   "password": "password123", 
-  "specialties": ["Braids"],
+  "specialties": "Braids",
   "bio": "Protective styling and braiding services."
 }
 ```
@@ -167,7 +166,7 @@ Example request:
 {
   "name": "Nia Styles",
   "location": "Boston, MA",
-  "specialties": ["Braids", "Natural Hair"],
+  "specialties": "Braids, Natural Hair",
   "bio": "Braiding and natural hair services."
 }
 ```
@@ -185,7 +184,7 @@ Example:
 ```json
 {
   "location": "Cambridge, MA",
-  "specialties": ["Braids", "Locs"]
+  "specialties": "Braids, Locs"
 }
 ```
 

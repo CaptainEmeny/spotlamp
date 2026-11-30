@@ -169,7 +169,7 @@ footer {
 }
 
 .bg-black {
-    background-color: var(--black);
+    background-color: var(--body-color);
     color: var(--white);
 }
 
@@ -206,6 +206,10 @@ footer {
     display: block;
     max-width: 100%;
     height: auto;
+}
+
+.img-responsive.sml {
+    max-width: 30%;
 }
 
 .img-responsive.med {
@@ -304,8 +308,6 @@ section {
 }
 
 .grid-2 {
-
-    width: 70%;
 
     display: grid;
     grid-template-columns: repeat(2, auto);
