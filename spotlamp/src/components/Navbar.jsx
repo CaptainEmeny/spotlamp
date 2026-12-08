@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
 
@@ -52,8 +52,8 @@ export default function Navbar() {
           <div className="navbar sticky">
             <nav className="nav-left" aria-label="Main">
               <b>Spotlight</b>
-              <NavLink to="/">Home</NavLink>
-              <NavLink to="/services">Services</NavLink>
+              <Link to="/">Home</Link>
+              <Link to="/services">Services</Link>
             </nav>
 
             <div className="search-wrapper nav-center" role="search">
@@ -86,15 +86,12 @@ export default function Navbar() {
                   ) : (
                     filteredStylists.map((stylist) => (
                       <li key={stylist.id} role="option" aria-selected="false">
-                        <a
-                          href={stylist.profilePage}
-                          onClick={() => setQuery("")}
-                        >
+                        <Link to= {`/stylist/${stylist.id}`}>
                           <strong>{stylist.name}</strong>
                           <span>
                             {stylist.location} - {stylist.specialties}
                           </span>
-                        </a>
+                        </Link>
                       </li>
                     ))
                   ))}
@@ -102,18 +99,18 @@ export default function Navbar() {
             </div>
 
             <nav className="nav-right" aria-label="login-register">
-              <NavLink to="/login" className="text-white">
+              <Link to="/login" className="text-white">
                 Login
-              </NavLink>
+              </Link>
               <button className="btn btn-white rounded-xl border">
-                <NavLink to="/register" className="text-black">
+                <Link to="/register" className="text-black">
                   Register
-                </NavLink>
+                </Link>
               </button>
               <button className="btn btn-white rounded-xl border">
-                <NavLink to="/stylist-register" className="text-black">
+                <Link to="/stylist-register" className="text-black">
                   Stylist Registration
-                </NavLink>
+                </Link>
               </button>
             </nav>
           </div>

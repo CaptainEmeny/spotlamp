@@ -230,6 +230,50 @@ footer {
     width: 20rem;
 }
 
+.stylist-card {
+    width: min(100%, 70rem);
+    box-sizing: border-box;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 2rem;
+}
+
+.stylist-card-image {
+    flex: 0 1 500px;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.stylist-card-content {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.stylist-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.stylist-card-heading h2 {
+    margin: 0;
+}
+
+.stylist-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+}
+
 .box {
     display: flex;
     flex-direction: column;
@@ -340,6 +384,20 @@ section {
 @media (max-width: 768px) {
     .flex-row {
         flex-direction: column;
+    }
+
+    .stylist-card {
+        flex-direction: column;
+    }
+
+    .stylist-card-image {
+        flex-basis: auto;
+        align-self: center;
+    }
+
+    .stylist-card-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
     }
 
 }
