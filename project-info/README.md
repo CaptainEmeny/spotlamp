@@ -4,7 +4,6 @@ Spotlight is a social media website for hairstylists and customers. The goal of 
 
 Hairstylists will eventually be able to create profiles, list their specialties and services, and manage their information. Customers will be able to search through stylists and view their profiles.
 
-For Milestone 2, the original interface is being rebuilt with React and connected to a RESTful Express API.
 
 ## Technologies Used
 
@@ -71,15 +70,13 @@ Vite will display the local address for the frontend in the terminal.
 
 The backend is built with Express and is located in `server`, with `prisma` and `SQLite`.
 
-Create `server/.env` with 
-`DATABASE_URL="file:./dev.db"`
-
 Then in a server terminal run
 ```bash
 cd server
 npm install
 npx prisma generate
 ```
+
 Optionally: run `npm run db:reset`, if you want to reset the database with 5 sample stylists. Use carefully, it will delete existing data.  
 
 ### Run the Backend
@@ -88,12 +85,6 @@ Move into the server folder:
 
 ```bash
 cd server
-```
-
-Install the backend dependencies:
-
-```bash
-npm install
 ```
 
 Start the Express server:
@@ -247,7 +238,7 @@ The Express API currently supports full CRUD functionality for stylists:
 
 ## Git Workflow
 
-Development work is completed on feature branches before being merged into the team development branch.
+Complete development work on feature branches before merging into the team development branch.
 
 Examples of Milestone 2 branches include:
 
@@ -260,6 +251,6 @@ The API contract and backend are kept separate so changes can be reviewed before
 
 ## Team
 
-Spotlight is being developed as a team project for CSC3050.
+Spotlight is a team project for CSC3050 by Derrich Tawiah and Mahyrah Shamseddine, later taken over by Douglas Mata-Sanchez and Kevin Borges.
 
-The project is being divided between frontend React development and backend/API development so both parts can later be connected into one application.
+The project was started by Derrich and Mahyrah, and was inherited later to fulfil the database and JWT authentication requirements by Douglas and Kevin. 
