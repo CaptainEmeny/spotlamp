@@ -18,22 +18,22 @@ export default function Services() {
 
         <Card styleNames= "bg-black text-white">
             <h2>Bookings</h2>
-            <img src={book} alt="Booking Icon" className="img-responsive med"/>
+            <img src={book} alt="Booking Icon" className="img-responsive sml"/>
             <p>Book your preferred services at your convenience.</p>
         </Card>
         <Card styleNames= "bg-black text-white">
             <h2>Consultations</h2>
-            <img src={people} alt="Consultation Icon" className="img-responsive med"/>
+            <img src={people} alt="Consultation Icon" className="img-responsive sml"/>
             <p>Get expert advice and guidance from our professionals.</p>
         </Card>
         <Card styleNames = "bg-black text-white">
             <h2>Workshops</h2>
-            <img src={scissors} alt="Workshop Icon" className="img-responsive med"/>
+            <img src={scissors} alt="Workshop Icon" className="img-responsive sml"/>
             <p>Participate in our educational workshops to enhance your skills.</p>
         </Card>
         <Card styleNames = "bg-black text-white">
             <h2>Payments</h2>
-            <img src={wallet} alt="Payment Icon" className="img-responsive med"/>
+            <img src={wallet} alt="Payment Icon" className="img-responsive sml"/>
             <p>Make secure and convenient payments for all our services.</p>
         </Card>
       </div>

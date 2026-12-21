@@ -15,7 +15,7 @@ For Milestone 2, stylist data will be stored in memory or in a JSON file instead
   "id": 1,
   "name": "Berry Hands",
   "location": "Sharon, MA",
-  "specialties": ["Braids"],
+  "specialties": "Braids",
   "bio": "Protective styling and braiding services."
 }
 ```
@@ -39,7 +39,7 @@ No request body is required.
       "id": 1,
       "name": "Berry Hands",
       "location": "Sharon, MA",
-      "specialties": ["Braids"],
+      "specialties": "Braids",
       "bio": "Protective styling and braiding services."
     }
   ]
@@ -83,7 +83,7 @@ Example:
     "id": 1,
     "name": "Berry Hands",
     "location": "Sharon, MA",
-    "specialties": ["Braids"],
+    "specialties": "Braids",
     "bio": "Protective styling and braiding services."
   }
 }
@@ -114,7 +114,7 @@ Creates a new stylist.
 {
   "name": "Nia Styles",
   "location": "Boston, MA",
-  "specialties": ["Braids", "Natural Hair"],
+  "specialties": "Braids, Natural Hair",
   "bio": "Braiding and natural hair services."
 }
 ```
@@ -161,7 +161,7 @@ Example:
 ```json
 {
   "location": "Cambridge, MA",
-  "specialties": ["Braids", "Locs"]
+  "specialties": "Braids, Locs"
 }
 ```
 
@@ -175,7 +175,7 @@ Example:
     "id": 1,
     "name": "Berry Hands",
     "location": "Cambridge, MA",
-    "specialties": ["Braids", "Locs"],
+    "specialties": "Braids, Locs",
     "bio": "Protective styling and braiding services."
   }
 }
