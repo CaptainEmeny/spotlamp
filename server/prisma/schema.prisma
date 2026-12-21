@@ -16,3 +16,10 @@ model Stylists {
   specialties  String
   bio          String
 }
+
+model Users {
+  id           Int    @id @default(autoincrement())
+  username     String @unique
+  email        String @unique
+  passwordHash String
+}

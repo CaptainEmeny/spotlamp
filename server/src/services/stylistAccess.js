@@ -4,6 +4,8 @@ import { PrismaClient } from "../generated/prisma/client.ts";
 import stylists from "../data/stylists.js";
 import { hashPassword } from "./password.js";
 
+
+//points to a specific database that holds information about the session (session.db)
 const adapter = new PrismaBetterSqlite3({
   url: process.env.DATABASE_URL,
 });
@@ -72,6 +74,41 @@ export async function deleteStylist(id) {
   await prisma.stylists.delete({ where: { id } });
   return true;
 }
+
+export async function createUser({ username, email, password }) {
+  const passwordHash = await hashPassword(password);
+
+  return prisma.users.create({
+    data: {
+      username,
+      email,
+      passwordHash
+    },
+    select: {
+      id: true,
+      username: true,
+      email: true
+    }
+  });
+}
+
+export async function getUserByEmail(email) {
+  return prisma.users.findUnique({
+    where: { email }
+  });
+}
+
+export async function getUserById(id) {
+  return prisma.users.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      username: true
+    }
+  });
+}
+
+
 
 export async function disconnect() {
   await prisma.$disconnect();

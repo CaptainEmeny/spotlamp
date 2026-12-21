@@ -122,7 +122,7 @@ export default function Navbar() {
               </NavLink>
               <button className="btn btn-white rounded-xl border">
                 <NavLink to="/register" className="text-black">
-                  Register
+                  User Registration
                 </NavLink>
               </button>
               <button className="btn btn-white rounded-xl border">

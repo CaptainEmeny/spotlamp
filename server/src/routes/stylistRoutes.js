@@ -1,5 +1,6 @@
 // Express router keeps the stylist endpoints separate from the server setup.
 import { Router } from "express";
+import { requireAuth } from "../auth-middle/auth.js"; 
 
 import {
     getAllStylists,
@@ -11,19 +12,29 @@ import {
 
 const router = Router();
 
-//All stylists
-router.get("/", getAllStylists);
+//test private endpoint
+router.get("/test/protected", requireAuth, (req, res) => {
+  res.json({
+    message: "You successfully accessed a protected endpoint!",
+    userId: req.session.userId
+  });
+});
 
-//Returns stylists by their ID
-router.get("/:id", getStylistById);
-
+//Public endpoints
 //Creates a new stylist
 router.post("/", createStylist);
 
+//Private endpoints
+//All stylists
+router.get("/", requireAuth,  getAllStylists);
+
+//Returns stylists by their ID
+router.get("/:id", requireAuth, getStylistById);
+
 //Updates an existing stylist
-router.patch("/:id", updateStylist);
+router.patch("/:id", requireAuth, updateStylist);
 
 //Deletes a stylist
-router.delete("/:id", deleteStylist);
+router.delete("/:id", requireAuth, deleteStylist);
 
 export default router;
