@@ -3,6 +3,7 @@ import stylistRoutes from "./src/routes/stylistRoutes.js"
 import session from "express-session";
 import SQLiteStoreFactory from "connect-sqlite3";
 import userRoutes from "./src/routes/userRoutes.js";
+import cors from "cors";
 import { getUserById } from "./src/services/stylistAccess.js";
 
 const SQLiteStore = SQLiteStoreFactory(session);
@@ -10,6 +11,14 @@ const app = express();
 const PORT = 3000;
 
 // Parse incoming requests
+app.use(
+  cors({
+    origin: [
+      "https://YOUR-USERNAME.github.io",
+      "http://localhost:5173",
+    ],
+  })
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

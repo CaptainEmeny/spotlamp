@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { createHashRouter, RouterProvider, Outlet } from "react-router-dom";
 
 import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
@@ -24,7 +24,7 @@ function Layout() {
   );
 }
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     Component: Layout,
     children: [
@@ -33,11 +33,11 @@ const router = createBrowserRouter([
       { path: "/register", Component: Register },
       { path: "/services", Component: Services },
       { path: "/stylist-register", Component: StylistForm },
+      { path: "/stylist/:id", Component: StylistPage },
       // Protected routes
       {Component: ProtectedRoute,
         children: [{ path: "/account-landing", Component: AccountLanding}]
-      },
-      { path: "/stylist/:id", Component: StylistPage }
+      }
     ],
   },
 ]);
