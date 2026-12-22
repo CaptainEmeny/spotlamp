@@ -1,7 +1,7 @@
 import express from "express"
 import stylistRoutes from "./src/routes/stylistRoutes.js"
 import session from "express-session";
-import SQLiteStoreFactory from "connect-sqlite3";
+import pgSession from "connect-pg-simple";
 import userRoutes from "./src/routes/userRoutes.js";
 import cors from "cors";
 import { getUserById } from "./src/services/stylistAccess.js";
@@ -11,33 +11,45 @@ const app = express();
 const PORT = 3000;
 
 // Parse incoming requests
+
+/*Vercel*/
 app.use(
   cors({
     origin: [
-      "https://YOUR-USERNAME.github.io",
+      "https://projectborges.com",
+      "https://www.projectborges.com",
       "http://localhost:5173",
     ],
+    credentials: true,
   })
 );
+
+/*Express*/
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Configure sessions
-app.use(session({
-  store: new SQLiteStore({
-    db: "sessions.db",
-    dir: "./"
-  }),
-  secret: process.env.SESSION_SECRET,
-  resave: false,
-  saveUninitialized: false,
-  cookie: {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 1000 * 60 * 60 * 24
-  }
-}));
+
+const PgStore = pgSession(session);
+app.set("trust proxy", 1); // Required behind Vercel's proxy for secure cookies
+
+app.use(
+  session({
+    store: new PgStore({
+      conString: process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL,
+      createTableIfMissing: true,
+    }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      maxAge: 1000 * 60 * 60 * 24,
+    },
+  })
+);
 
 app.use("/api/auth", userRoutes);
 
