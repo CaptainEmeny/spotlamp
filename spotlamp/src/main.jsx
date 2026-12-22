@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = import.meta.env.PROD ? 'https://spotlamp.vercel.app' : '';
 
 if (API_BASE) {
   const originalFetch = window.fetch;
