@@ -24,67 +24,75 @@ Hairstylists will eventually be able to create profiles, list their specialties 
 ## Project Structure
 
 ```text
-spotlamp
-├── project-info
-│   │── API-CONTRACT.md
-│   │── HANDOVER.md
-│   │── README.md
+spotlamp/
+├── project-info/
+│   ├── API-CONTRACT.md
+│   ├── architectural-README.md
+│   ├── HANDOVER.md
+│   ├── README.md
 │   └── WORKING-PRISMA.md
-├── server
-│   ├── prisma
+├── server/
+│   ├── .env_example copy
+│   ├── .gitignore
+│   ├── controller.test.js
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── prisma/
 │   │   └── schema.prisma
-│   ├── src
-│   │   ├── auth-middle
-│   │   │   └── auth.js
-│   │   ├── controllers
-│   │   │   └── stylistController.js
-│   │   ├── data
-│   │   │   └── stylists.js
-│   │   ├── routes
-│   │   │   │── stylistRoutes.js
-│   │   │   └── userRoutes.js
-│   │   ├── scripts
-│   │   │   └── reset-db.js
-│   │   └── services
-│   │       │── password.js
-│   │       │── stylistAccess.js
-│   │       └── userAccess.js
-│   │── controller.test.js
-│   │── package-lock.json
-│   │── package.json
-│   │── prisma.config.ts
-│   │── schema.sql
-│   │── server.js
-│   │── sessions.db
-│   └── skills-lock.json
-└── spotlamp
-    ├── src
-    │   ├── assets
-    │   │   │── book.svg
-    │   │   │── people.svg
-    │   │   │── scissors.svg
+│   ├── prisma.config.ts
+│   ├── schema.sql
+│   ├── server.js
+│   ├── sessions.db
+│   ├── skills-lock.json
+│   └── src/
+│       ├── auth-middle/
+│       │   └── auth.js
+│       ├── controllers/
+│       │   └── stylistController.js
+│       ├── data/
+│       │   └── stylists.js
+│       ├── routes/
+│       │   ├── stylistRoutes.js
+│       │   └── userRoutes.js
+│       ├── scripts/
+│       │   └── reset-db.js
+│       └── services/
+│           ├── password.js
+│           ├── stylistAccess.js
+│           └── userAccess.js
+└── spotlamp/
+    ├── .gitignore
+    ├── eslint.config.js
+    ├── index.html
+    ├── package-lock.json
+    ├── package.json
+    ├── playwright.config.js
+    ├── src/
+    │   ├── App.jsx
+    │   ├── assets/
+    │   │   ├── book.svg
+    │   │   ├── people.svg
+    │   │   ├── scissors.svg
     │   │   └── wallet.svg
-    │   ├── components
-    │   │   │── Card.jsx
-    │   │   │── Footer.jsx
-    │   │   │── Navbar.jsx
+    │   ├── components/
+    │   │   ├── Card.jsx
+    │   │   ├── Footer.jsx
+    │   │   ├── Navbar.jsx
     │   │   └── ProtectedRoute.jsx
-    │   ├── pages
-    │   │   │── Account-landing.jsx
-    │   │   │── Landing.jsx
-    │   │   │── Login.jsx
-    │   │   │── Register.jsx
-    │   │   │── Services.jsx
-    │   │   │── StylistForm.jsx
-    │   │   └── StylistPage.jsx
-    │   │── App.jsx
-    │   │── index.css
-    │   └── main.jsx
-    │── eslint.config.js
-    │── index.html
-    │── package-lock.json
-    │── package.json
+    │   ├── index.css
+    │   ├── main.jsx
+    │   └── pages/
+    │       ├── Account-landing.jsx
+    │       ├── Landing.jsx
+    │       ├── Login.jsx
+    │       ├── Register.jsx
+    │       ├── Services.jsx
+    │       ├── StylistForm.jsx
+    │       └── StylistPage.jsx
+    ├── tests/
+    │   └── login.test.js
     └── vite.config.js
+
 ```
 
 ## Frontend
