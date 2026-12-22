@@ -227,3 +227,93 @@ No response body is returned.
 }
 
 ```
+
+### POST /login
+
+Verifies login information
+
+### Request
+
+**Content-Type:** `application/json`
+
+```json
+{
+  "email": "test@email.com",
+  "password": "password22"
+}
+```
+
+
+### Success Response
+
+**Status:** `200 Request was successful`
+
+```json
+{
+  "message": "Login successful"
+}
+```
+
+### Error Response
+
+**Status:** `400 Bad Request`
+
+```json
+{
+  "error": {
+    "message": "Invalid input"
+  }
+}
+```
+
+**Status:** `401 Unauthorized user`
+
+```json
+{
+  "error": {
+    "message": "Invalid email or password"
+  }
+}
+```
+
+### POST /register
+Registers a standard user account. Note this is different from a stylist account. 
+
+### Request
+
+**Content-Type:** `application/json`
+
+```json
+{
+  "username": "user123",
+  "email": "test@email.com",
+  "password": "password22"
+}
+```
+
+
+### Success Response
+
+**Status:** `201 User was successfully created`
+
+### Error Response
+
+**Status:** `400 Bad Request`
+
+```json
+{
+  "error": {
+    "message": "Provide a username, email, and password of at least 8 characters"
+  }
+}
+```
+
+**Status:** `409 Username or email already registered`
+
+```json
+{
+  "error": {
+    "message": "Username or email already exists"
+  }
+}
+```

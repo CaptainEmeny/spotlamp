@@ -16,6 +16,7 @@ Hairstylists will eventually be able to create profiles, list their specialties 
 - Express
 - Vitest
 - Supertest
+- Playwright
 - SQLite3
 - Git
 - GitHub
@@ -261,8 +262,9 @@ The API uses status codes that match the result of the request.
 - `201 Created` - A new stylist was successfully created
 - `204 No Content` - A stylist was successfully deleted
 - `400 Bad Request` - The request contains missing or invalid information
+- `401 Unauthorized user` - Login details cannot be verifed
 - `404 Not Found` - The requested stylist does not exist
-- `409 Email already registered` - A stylist with this email already exists
+- `409 Username or email already registered` - A stylist with this email already exists
 - `500 Server Error` - The stylist request could not be completed
 
 Errors are returned as structured JSON.
@@ -282,14 +284,21 @@ Example:
 
 The backend uses Vitest for controller testing.
 
-To run the tests:
+To run unit and integration testing:
 
 ```bash
 cd server
 npm test
 ```
+To run end-to-end testing:
 
-The current test checks that the controller returns all stylist data with a `200` response.
+```bash
+cd spotlamp
+npx playwright test
+```
+
+The unit test checks that the controller returns all stylist data with a `200` response. The integration test checks that `GET /api/stylists` returns the expected response with id, name, location, etc. The playwright E2E test verifies that a user can log in and reach a private ndpoint after verified and checkds that if not logged in they cannot reach the endpoint. Note that the test only works locally and will not output expected results in the final production version. 
+
 
 ## Current Backend Features
 
@@ -303,19 +312,6 @@ The Express API currently supports full CRUD functionality for stylists:
 - Handle invalid requests
 - Handle missing stylist IDs
 - Return structured JSON responses
-
-## Git Workflow
-
-Complete development work on feature branches before merging into the team development branch.
-
-Examples of Milestone 2 branches include:
-
-```text
-feature/api-contract
-feature/stylists-api
-```
-
-The API contract and backend are kept separate so changes can be reviewed before being merged into the main project.
 
 ## Team
 
