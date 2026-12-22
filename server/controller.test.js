@@ -1,4 +1,4 @@
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi, describe } from "vitest";
 import {
   createStylist,
   getAllStylists,
@@ -7,6 +7,10 @@ import {
   createStylist as saveStylist,
   listStylists,
 } from "./src/services/stylistAccess.js";
+import express from "express";
+import request from "supertest";
+import stylistRoutes from "./src/routes/stylistRoutes.js";
+
 
 vi.mock("./src/services/stylistAccess.js", () => ({
   createStylist: vi.fn(),
@@ -16,10 +20,14 @@ vi.mock("./src/services/stylistAccess.js", () => ({
   updateStylist: vi.fn(),
 }));
 
+const app = express();
+app.use("/api/stylists", stylistRoutes);
+
 beforeEach(() => {
   vi.clearAllMocks();
 });
 
+// unit tests
 test("returns stylists from the database service", async () => {
   const stylists = [{ id: 1, name: "Sample Salon" }];
   listStylists.mockResolvedValue(stylists);
@@ -28,11 +36,14 @@ test("returns stylists from the database service", async () => {
     json: vi.fn().mockReturnThis(),
   };
 
+
   await getAllStylists({}, res);
+
 
   expect(res.status).toHaveBeenCalledWith(200);
   expect(res.json).toHaveBeenCalledWith({ data: stylists });
 });
+
 
 test("creates a stylist through the database service", async () => {
   const stylist = {
@@ -49,6 +60,7 @@ test("creates a stylist through the database service", async () => {
     json: vi.fn().mockReturnThis(),
   };
 
+
   await createStylist({
     body: {
       name: " Sample Salon ",
@@ -59,6 +71,7 @@ test("creates a stylist through the database service", async () => {
       bio: " A sample profile. ",
     },
   }, res);
+
 
   expect(saveStylist).toHaveBeenCalledWith({
     name: "Sample Salon",
@@ -72,6 +85,7 @@ test("creates a stylist through the database service", async () => {
   expect(res.json).toHaveBeenCalledWith({ data: stylist });
   expect(res.json.mock.calls[0][0].data).not.toHaveProperty("passwordHash");
 });
+
 
 test("rejects a short password without writing to the database", async () => {
   const res = {
@@ -91,4 +105,29 @@ test("rejects a short password without writing to the database", async () => {
 
   expect(res.status).toHaveBeenCalledWith(400);
   expect(saveStylist).not.toHaveBeenCalled();
+});
+
+// integration test
+describe("GET /api/stylists", () => {
+  test("returns a stylist with a salon name", async () => {
+
+    const stylists = [
+      {
+        id: 1,
+        name: "Sample Salon",
+        location: "Boston, MA",
+        email: "sample@example.com",
+        specialties: "Braids",
+        bio: "",
+      },
+    ];
+
+    listStylists.mockResolvedValue(stylists);
+
+    const response = await request(app)
+      .get("/api/stylists");
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ data: stylists });
+  });
 });
