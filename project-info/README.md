@@ -16,34 +16,73 @@ Hairstylists will eventually be able to create profiles, list their specialties 
 - Express
 - Vitest
 - Supertest
+- SQLite3
 - Git
 - GitHub
 
 ## Project Structure
 
 ```text
-spotlamp/
-├── project-info/
-├── server/
-│   ├── src/
-│   │   ├── controllers/stylistController.js
-│   │   ├── data/stylists.js
-│   │   └── routes/stylistRoutes.js
-│   ├── package.json
-│   ├── server.js
-│   └── controller.test.js
-└── spotlamp/
-    ├── public/
-    ├── src/
-    │   ├── assets/
-    │   ├── components/
-    │   ├── pages/
-    │   ├── index.css
-    │   ├── App.jsx
+spotlamp
+├── project-info
+│   │── API-CONTRACT.md
+│   │── HANDOVER.md
+│   │── README.md
+│   └── WORKING-PRISMA.md
+├── server
+│   ├── prisma
+│   │   └── schema.prisma
+│   ├── src
+│   │   ├── auth-middle
+│   │   │   └── auth.js
+│   │   ├── controllers
+│   │   │   └── stylistController.js
+│   │   ├── data
+│   │   │   └── stylists.js
+│   │   ├── routes
+│   │   │   │── stylistRoutes.js
+│   │   │   └── userRoutes.js
+│   │   ├── scripts
+│   │   │   └── reset-db.js
+│   │   └── services
+│   │       │── password.js
+│   │       │── stylistAccess.js
+│   │       └── userAccess.js
+│   │── controller.test.js
+│   │── package-lock.json
+│   │── package.json
+│   │── prisma.config.ts
+│   │── schema.sql
+│   │── server.js
+│   │── sessions.db
+│   └── skills-lock.json
+└── spotlamp
+    ├── src
+    │   ├── assets
+    │   │   │── book.svg
+    │   │   │── people.svg
+    │   │   │── scissors.svg
+    │   │   └── wallet.svg
+    │   ├── components
+    │   │   │── Card.jsx
+    │   │   │── Footer.jsx
+    │   │   │── Navbar.jsx
+    │   │   └── ProtectedRoute.jsx
+    │   ├── pages
+    │   │   │── Account-landing.jsx
+    │   │   │── Landing.jsx
+    │   │   │── Login.jsx
+    │   │   │── Register.jsx
+    │   │   │── Services.jsx
+    │   │   │── StylistForm.jsx
+    │   │   └── StylistPage.jsx
+    │   │── App.jsx
+    │   │── index.css
     │   └── main.jsx
-    ├── package.json
-    ├── index.html
-    ├── eslint.config.js
+    │── eslint.config.js
+    │── index.html
+    │── package-lock.json
+    │── package.json
     └── vite.config.js
 ```
 
@@ -55,7 +94,7 @@ To install the frontend dependencies, run:
 
 ```bash
 cd spotlamp
-npm install
+npm install 
 ```
 
 To start the frontend development server, run:
@@ -187,6 +226,33 @@ DELETE /api/stylists/:id
 
 Deletes a stylist based on their ID.
 
+### Registration Route
+```text
+POST /register
+```
+Example:
+
+```json
+{
+  "username": "testUsername_23",
+  "email": "test@email.com",
+  "password": "password23 (must be at least 8 characters)" 
+}
+```
+
+### Login Route
+```text
+POST /login
+```
+Example:
+
+```json
+{
+  "email": "test@email.com",
+  "password": "password23 (must be at least 8 characters)" 
+}
+```
+
 ## HTTP Status Codes
 
 The API uses status codes that match the result of the request.
@@ -196,6 +262,8 @@ The API uses status codes that match the result of the request.
 - `204 No Content` - A stylist was successfully deleted
 - `400 Bad Request` - The request contains missing or invalid information
 - `404 Not Found` - The requested stylist does not exist
+- `409 Email already registered` - A stylist with this email already exists
+- `500 Server Error` - The stylist request could not be completed
 
 Errors are returned as structured JSON.
 
