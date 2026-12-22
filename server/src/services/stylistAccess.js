@@ -1,13 +1,14 @@
 import "dotenv/config";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import { PrismaClient } from "../generated/prisma/client.ts";
 import stylists from "../data/stylists.js";
 import { hashPassword } from "./password.js";
 
+import pkg from "@prisma/client";
+const { PrismaClient } = pkg;
+import { PrismaPg } from "@prisma/adapter-pg";
 
 //points to a specific database that holds information about the session (session.db)
-const adapter = new PrismaBetterSqlite3({
-  url: process.env.DATABASE_URL,
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL,
 });
 
 const prisma = new PrismaClient({ adapter });

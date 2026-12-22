@@ -6,7 +6,6 @@ import userRoutes from "./src/routes/userRoutes.js";
 import cors from "cors";
 import { getUserById } from "./src/services/stylistAccess.js";
 
-const SQLiteStore = SQLiteStoreFactory(session);
 const app = express();
 const PORT = 3000;
 
