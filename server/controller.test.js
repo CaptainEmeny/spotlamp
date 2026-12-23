@@ -109,7 +109,7 @@ test("rejects a short password without writing to the database", async () => {
 
 // integration test
 describe("GET /api/stylists", () => {
-  test("returns a stylist with a salon name", async () => {
+  test("returns expected stylist response", async () => {
 
     const stylists = [
       {
